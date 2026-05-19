@@ -1,0 +1,31 @@
+root ::= crear-cliente-json | listar-clientes-json | eliminar-cliente-json | crear-producto-json | listar-productos-json | actualizar-precio-json | eliminar-producto-json | actualizar-stock-json | consultar-stock-json | registrar-compra-json | listar-compras-json | registrar-venta-json | listar-ventas-json
+
+crear-cliente-json ::= "{" ws "\"tool\": \"cliente\"," ws "\"action\": \"crear_cliente\"," ws "\"payload\": {" ws "\"nombre\": " string "," ws "\"apellido\": " string ws "}" ws "}"
+
+listar-clientes-json ::= "{" ws "\"tool\": \"cliente\"," ws "\"action\": \"listar_clientes\"," ws "\"payload\": {}" ws "}"
+
+eliminar-cliente-json ::= "{" ws "\"tool\": \"cliente\"," ws "\"action\": \"eliminar_cliente\"," ws "\"payload\": {" ws "\"nombre\": " string ws "}" ws "}"
+
+crear-producto-json ::= "{" ws "\"tool\": \"producto\"," ws "\"action\": \"crear_producto\"," ws "\"payload\": {" ws "\"nombre\": " string "," ws "\"precio\": " number "," ws "\"moneda\": " string ws "}" ws "}"
+
+listar-productos-json ::= "{" ws "\"tool\": \"producto\"," ws "\"action\": \"listar_productos\"," ws "\"payload\": {}" ws "}"
+
+actualizar-precio-json ::= "{" ws "\"tool\": \"producto\"," ws "\"action\": \"actualizar_precio\"," ws "\"payload\": {" ws "\"nombre\": " string "," ws "\"precio\": " number "," ws "\"moneda\": " string ws "}" ws "}"
+
+eliminar-producto-json ::= "{" ws "\"tool\": \"producto\"," ws "\"action\": \"eliminar_producto\"," ws "\"payload\": {" ws "\"nombre\": " string ws "}" ws "}"
+
+actualizar-stock-json ::= "{" ws "\"tool\": \"inventario\"," ws "\"action\": \"actualizar_stock\"," ws "\"payload\": {" ws "\"nombre\": " string "," ws "\"cantidad\": " number ws "}" ws "}"
+
+consultar-stock-json ::= "{" ws "\"tool\": \"inventario\"," ws "\"action\": \"consultar_stock\"," ws "\"payload\": {" ws "\"nombre\": " string ws "}" ws "}"
+
+registrar-compra-json ::= "{" ws "\"tool\": \"compra\"," ws "\"action\": \"registrar_compra\"," ws "\"payload\": {" ws "\"producto\": " string "," ws "\"cantidad\": " number "," ws "\"precio\": " number "," ws "\"moneda\": " string ws "}" ws "}"
+
+listar-compras-json ::= "{" ws "\"tool\": \"compra\"," ws "\"action\": \"listar_compras\"," ws "\"payload\": {}" ws "}"
+
+registrar-venta-json ::= "{" ws "\"tool\": \"venta\"," ws "\"action\": \"registrar_venta\"," ws "\"payload\": {" ws "\"producto\": " string "," ws "\"cantidad\": " number "," ws "\"precio\": " number "," ws "\"moneda\": " string ws "}" ws "}"
+
+listar-ventas-json ::= "{" ws "\"tool\": \"venta\"," ws "\"action\": \"listar_ventas\"," ws "\"payload\": {}" ws "}"
+
+string ::= "\"" [^"]* "\""
+number ::= [0-9]+ ("." [0-9]+)?
+ws     ::= [ \t\n]*
